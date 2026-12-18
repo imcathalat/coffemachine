@@ -1,5 +1,6 @@
 package com.example.proxibanque.entity;
 
+import com.example.proxibanque.exception.SoldeInsuffisantException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -40,6 +41,9 @@ public abstract class Compte {
     }
 
     public void debiter(BigDecimal montant) {
+        if (!peutDebiter(montant)) {
+            throw new SoldeInsuffisantException("Solde insuffisant sur le compte " + numeroCompte);
+        }
         solde = solde.subtract(montant);
     }
 }

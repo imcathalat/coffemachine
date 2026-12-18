@@ -3,6 +3,8 @@ package com.example.proxibanque.controller;
 import com.example.proxibanque.exception.CompteDejaExistantException;
 import com.example.proxibanque.exception.ConseillerCompletException;
 import com.example.proxibanque.exception.RessourceIntrouvableException;
+import com.example.proxibanque.exception.SoldeInsuffisantException;
+import com.example.proxibanque.exception.VirementInvalideException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.validation.FieldError;
@@ -44,5 +46,10 @@ public class ControllerExceptionHandler {
     @ExceptionHandler({ConseillerCompletException.class, CompteDejaExistantException.class})
     ProblemDetail handleConflict(RuntimeException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler({SoldeInsuffisantException.class, VirementInvalideException.class})
+    ProblemDetail handleRegleMetier(RuntimeException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
     }
 }

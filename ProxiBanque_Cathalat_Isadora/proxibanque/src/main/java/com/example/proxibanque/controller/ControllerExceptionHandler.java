@@ -1,5 +1,6 @@
 package com.example.proxibanque.controller;
 
+import com.example.proxibanque.exception.ClientNonFortuneException;
 import com.example.proxibanque.exception.CompteDejaExistantException;
 import com.example.proxibanque.exception.ConseillerCompletException;
 import com.example.proxibanque.exception.RessourceIntrouvableException;
@@ -51,5 +52,10 @@ public class ControllerExceptionHandler {
     @ExceptionHandler({SoldeInsuffisantException.class, VirementInvalideException.class})
     ProblemDetail handleRegleMetier(RuntimeException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
+    }
+
+    @ExceptionHandler(ClientNonFortuneException.class)
+    ProblemDetail handleNonFortune(ClientNonFortuneException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, e.getMessage());
     }
 }

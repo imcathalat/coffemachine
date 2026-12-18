@@ -45,7 +45,7 @@ public class Client {
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Placement> placements = new ArrayList<>();
 
-    public List<Compte> getComptes() {
+    public List<Compte> comptes() {
         List<Compte> comptes = new ArrayList<>();
         if (compteCourant != null) comptes.add(compteCourant);
         if (compteEpargne != null) comptes.add(compteEpargne);
@@ -54,7 +54,7 @@ public class Client {
 
     /** Somme des soldes des comptes et des placements. */
     public BigDecimal avoirTotal() {
-        BigDecimal total = getComptes().stream()
+        BigDecimal total = comptes().stream()
                 .map(Compte::getSolde)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         return placements.stream()
